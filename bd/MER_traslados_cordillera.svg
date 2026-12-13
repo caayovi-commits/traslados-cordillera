@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1000" height="620" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f3a5f">MER normalizado (3FN) - Traslados Cordillera</text>
+  <text x="500" y="56" text-anchor="middle" font-size="13" fill="#6b7785">PK = clave primaria · FK = clave foránea · Notación pata de gallo</text>
+
+  <defs>
+    <style>
+      .caja { fill: #ffffff; stroke: #1f3a5f; stroke-width: 1.5; }
+      .cab { fill: #1f3a5f; }
+      .cabtxt { fill: #ffffff; font-size: 15px; font-weight: bold; }
+      .attr { fill: #22303f; font-size: 13px; }
+      .pk { fill: #e07a1f; font-size: 11px; font-weight: bold; }
+      .fk { fill: #3b6b8f; font-size: 11px; font-weight: bold; }
+      .rel { stroke: #22303f; stroke-width: 1.5; fill: none; }
+      .lbl { fill: #6b7785; font-size: 12px; font-style: italic; }
+    </style>
+  </defs>
+
+  <!-- cliente -->
+  <rect class="caja" x="30" y="230" width="230" height="120" rx="6"/>
+  <rect class="cab" x="30" y="230" width="230" height="30" rx="6"/>
+  <rect class="cab" x="30" y="248" width="230" height="12"/>
+  <text class="cabtxt" x="145" y="251" text-anchor="middle">cliente</text>
+  <text class="pk" x="40" y="283">PK</text><text class="attr" x="70" y="283">rut  VARCHAR(10)</text>
+  <text class="attr" x="70" y="308">nombre  VARCHAR(80)</text>
+  <text class="attr" x="70" y="333">telefono  CHAR(9)</text>
+
+  <!-- servicio -->
+  <rect class="caja" x="350" y="190" width="260" height="238" rx="6"/>
+  <rect class="cab" x="350" y="190" width="260" height="30" rx="6"/>
+  <rect class="cab" x="350" y="208" width="260" height="12"/>
+  <text class="cabtxt" x="480" y="211" text-anchor="middle">servicio</text>
+  <text class="pk" x="360" y="243">PK</text><text class="attr" x="390" y="243">codigo  CHAR(9)</text>
+  <text class="attr" x="390" y="268">tipo  VARCHAR(20)</text>
+  <text class="fk" x="360" y="293">FK</text><text class="attr" x="390" y="293">rut_cliente  VARCHAR(10)</text>
+  <text class="attr" x="390" y="318">fecha  DATE</text>
+  <text class="attr" x="390" y="343">comuna_origen  VARCHAR(60)</text>
+  <text class="attr" x="390" y="368">comuna_destino  VARCHAR(60)</text><text class="attr" x="390" y="393">distancia_km  INT</text>
+  <text class="attr" x="390" y="418">estado  VARCHAR(12)</text>
+
+  <!-- mudanza_residencial -->
+  <rect class="caja" x="720" y="80" width="250" height="100" rx="6"/>
+  <rect class="cab" x="720" y="80" width="250" height="30" rx="6"/>
+  <rect class="cab" x="720" y="98" width="250" height="12"/>
+  <text class="cabtxt" x="845" y="101" text-anchor="middle">mudanza_residencial</text>
+  <text class="pk" x="728" y="133">PK FK</text><text class="attr" x="770" y="133">codigo  CHAR(9)</text>
+  <text class="attr" x="770" y="153">ambientes  INT</text>
+  <text class="attr" x="770" y="173">embalaje_incluido  BOOLEAN</text>
+
+  <!-- flete -->
+  <rect class="caja" x="720" y="245" width="250" height="100" rx="6"/>
+  <rect class="cab" x="720" y="245" width="250" height="30" rx="6"/>
+  <rect class="cab" x="720" y="263" width="250" height="12"/>
+  <text class="cabtxt" x="845" y="266" text-anchor="middle">flete</text>
+  <text class="pk" x="728" y="298">PK FK</text><text class="attr" x="770" y="298">codigo  CHAR(9)</text>
+  <text class="attr" x="770" y="318">peso_kg  INT</text>
+  <text class="attr" x="770" y="338">ayudantes  INT</text>
+
+  <!-- objeto_especial -->
+  <rect class="caja" x="720" y="410" width="250" height="100" rx="6"/>
+  <rect class="cab" x="720" y="410" width="250" height="30" rx="6"/>
+  <rect class="cab" x="720" y="428" width="250" height="12"/>
+  <text class="cabtxt" x="845" y="431" text-anchor="middle">objeto_especial</text>
+  <text class="pk" x="728" y="463">PK FK</text><text class="attr" x="770" y="463">codigo  CHAR(9)</text>
+  <text class="attr" x="770" y="483">tipo_objeto  VARCHAR(15)</text>
+  <text class="attr" x="770" y="503">pisos_escalera  INT</text>
+
+  <!-- cliente 1 ── N servicio -->
+  <line class="rel" x1="260" y1="290" x2="350" y2="290"/>
+  <line class="rel" x1="270" y1="280" x2="270" y2="300"/>
+  <line class="rel" x1="278" y1="280" x2="278" y2="300"/>
+  <line class="rel" x1="335" y1="290" x2="350" y2="280"/>
+  <line class="rel" x1="335" y1="290" x2="350" y2="300"/>
+  <line class="rel" x1="330" y1="280" x2="330" y2="300"/>
+  <text class="lbl" x="305" y="275" text-anchor="middle">tiene</text>
+  <text class="lbl" x="272" y="318">1</text>
+  <text class="lbl" x="335" y="318">N</text>
+
+  <!-- servicio 1 ── 0..1 subtipos -->
+  <path class="rel" d="M610 230 L665 230 L665 130 L720 130"/>
+  <path class="rel" d="M610 295 L720 295"/>
+  <path class="rel" d="M610 360 L665 360 L665 460 L720 460"/>
+  <!-- marcas lado servicio (uno y solo uno) -->
+  <line class="rel" x1="620" y1="222" x2="620" y2="238"/><line class="rel" x1="627" y1="222" x2="627" y2="238"/>
+  <line class="rel" x1="620" y1="287" x2="620" y2="303"/><line class="rel" x1="627" y1="287" x2="627" y2="303"/>
+  <line class="rel" x1="620" y1="352" x2="620" y2="368"/><line class="rel" x1="627" y1="352" x2="627" y2="368"/>
+  <!-- marcas lado subtipo (cero o uno) -->
+  <circle cx="700" cy="130" r="5" fill="#fff" stroke="#22303f" stroke-width="1.5"/><line class="rel" x1="710" y1="122" x2="710" y2="138"/>
+  <circle cx="700" cy="295" r="5" fill="#fff" stroke="#22303f" stroke-width="1.5"/><line class="rel" x1="710" y1="287" x2="710" y2="303"/>
+  <circle cx="700" cy="460" r="5" fill="#fff" stroke="#22303f" stroke-width="1.5"/><line class="rel" x1="710" y1="452" x2="710" y2="468"/>
+  <text class="lbl" x="668" y="285" text-anchor="middle">es un</text>
+
+  <text x="30" y="560" font-size="12.5" fill="#22303f">• Cada servicio pertenece a un único cliente; un cliente puede tener muchos servicios (1:N).</text>
+  <text x="30" y="580" font-size="12.5" fill="#22303f">• Herencia modelada como "tabla por subclase": los datos propios de cada tipo viven en su tabla, sin columnas nulas.</text>
+  <text x="30" y="600" font-size="12.5" fill="#22303f">• Las tablas de subtipo usan ON DELETE CASCADE: al eliminar un servicio se eliminan sus datos propios.</text>
+</svg>

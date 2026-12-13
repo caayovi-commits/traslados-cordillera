@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.cordillera.traslados.controlador.FormularioController"
+      styleClass="formulario" spacing="10.0" prefWidth="620.0">
+    <padding>
+        <Insets top="16.0" right="20.0" bottom="16.0" left="20.0"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Registrar servicio" styleClass="titulo-formulario"/>
+
+    <!-- Datos comunes -->
+    <Label text="Servicio" styleClass="seccion"/>
+    <GridPane hgap="10.0" vgap="8.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="75.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Tipo *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTipo" promptText="Seleccione..." maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Código *" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtCodigo" promptText="TC-MU0001" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+        <Label text="Estado" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Fecha *" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+        <Label text="Comuna origen *" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtComunaOrigen" promptText="Ej: Ñuñoa" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Destino *" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtComunaDestino" promptText="Ej: Maipú" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+        <Label text="Distancia (km) *" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDistancia" promptText="1 a 800" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Cliente -->
+    <Label text="Cliente" styleClass="seccion"/>
+    <GridPane hgap="10.0" vgap="8.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Cliente registrado" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbCliente" promptText="Seleccione un cliente..." maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <CheckBox fx:id="chkNuevoCliente" text="Cliente nuevo (registrarlo ahora)" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+    <GridPane fx:id="panelNuevoCliente" hgap="10.0" vgap="8.0" styleClass="panel-tipo">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="70.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="RUT *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRut" promptText="12345678-9" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Teléfono *" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtTelefono" promptText="912345678" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+        <Label text="Nombre *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombre" promptText="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+    </GridPane>
+
+    <!-- Datos propios de cada tipo: solo se habilita el del tipo elegido (RF6) -->
+    <Label text="Datos propios del tipo" styleClass="seccion"/>
+    <GridPane fx:id="panelMudanza" hgap="10.0" vgap="8.0" styleClass="panel-tipo">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="70.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Mudanza residencial" styleClass="subseccion" GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="4"/>
+        <Label text="Ambientes *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAmbientes" promptText="1 a 6" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <CheckBox fx:id="chkEmbalaje" text="Embalaje incluido" GridPane.rowIndex="1" GridPane.columnIndex="2" GridPane.columnSpan="2"/>
+    </GridPane>
+    <GridPane fx:id="panelFlete" hgap="10.0" vgap="8.0" styleClass="panel-tipo">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="70.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Flete" styleClass="subseccion" GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="4"/>
+        <Label text="Peso (kg) *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPeso" promptText="1 a 1500" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Ayudantes *" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtAyudantes" promptText="0 a 3" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+    </GridPane>
+    <GridPane fx:id="panelObjeto" hgap="10.0" vgap="8.0" styleClass="panel-tipo">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="70.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Objeto especial" styleClass="subseccion" GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="4"/>
+        <Label text="Objeto *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbObjeto" promptText="Seleccione..." maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Pisos esc. *" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtPisos" promptText="0 a 10" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+    </GridPane>
+
+    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+        <padding>
+            <Insets top="8.0"/>
+        </padding>
+        <Label text="* Campo obligatorio" styleClass="nota" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button fx:id="btnCancelar" text="Cancelar" onAction="#cancelar" cancelButton="true"/>
+        <Button fx:id="btnGuardar" text="Guardar" onAction="#guardar" defaultButton="true" styleClass="boton-primario"/>
+    </HBox>
+</VBox>
