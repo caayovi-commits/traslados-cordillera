@@ -1,0 +1,164 @@
+/* Hoja de estilos propia de Traslados Cordillera (RF7).
+   Paleta: azul cordillera, gris piedra y naranjo de los camiones. */
+
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -color-primario: #1f3a5f;
+    -color-acento: #e07a1f;
+    -color-fondo: #f3f5f8;
+    -color-borde: #c9d2de;
+    -color-texto: #22303f;
+    -fx-background-color: -color-fondo;
+}
+
+.label {
+    -fx-text-fill: -color-texto;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    -fx-background-color: linear-gradient(to right, #1f3a5f, #3b6b8f);
+    -fx-padding: 14 18 14 18;
+    -fx-border-color: transparent transparent -color-acento transparent;
+    -fx-border-width: 0 0 4 0;
+}
+
+.encabezado .titulo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.encabezado .subtitulo {
+    -fx-text-fill: #d6e2ee;
+}
+
+/* ---------- Barra de búsqueda ---------- */
+.barra {
+    -fx-background-color: white;
+    -fx-padding: 10;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 6;
+}
+
+.text-field, .combo-box {
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: -color-acento;
+}
+
+.text-field.no-editable {
+    -fx-background-color: #e4e8ee;
+    -fx-text-fill: #55606d;
+}
+
+/* ---------- Botones ---------- */
+.button {
+    -fx-background-color: white;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #e8edf3;
+}
+
+.boton-primario {
+    -fx-background-color: -color-acento;
+    -fx-border-color: -color-acento;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.boton-primario:hover {
+    -fx-background-color: #c4661a;
+}
+
+.boton-peligro {
+    -fx-text-fill: #b3261e;
+}
+
+/* ---------- Tabla ---------- */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: -color-borde;
+}
+
+.table-view .column-header {
+    -fx-background-color: -color-primario;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f7f9fb;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #ffd9b3;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: -color-texto;
+}
+
+.columna-numero {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+    -fx-padding: 8 18 10 18;
+    -fx-background-color: #e4e9f0;
+}
+
+.nota {
+    -fx-text-fill: #6b7785;
+    -fx-font-style: italic;
+}
+
+/* ---------- Formulario ---------- */
+.formulario {
+    -fx-background-color: -color-fondo;
+}
+
+.titulo-formulario {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primario;
+}
+
+.seccion {
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primario;
+    -fx-padding: 6 0 0 0;
+    -fx-border-color: transparent transparent -color-acento transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.subseccion {
+    -fx-font-weight: bold;
+}
+
+.panel-tipo {
+    -fx-background-color: white;
+    -fx-padding: 8 10 8 10;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 6;
+}
+
+.panel-tipo:disabled {
+    -fx-opacity: 0.45;
+}
