@@ -1,0 +1,17 @@
+# Compilación de Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# NetBeans / Eclipse
+nbproject/private/
+.classpath
+.project
+.settings/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
