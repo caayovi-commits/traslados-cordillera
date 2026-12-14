@@ -5,12 +5,6 @@ servicios de una empresa de mudanzas: mudanzas residenciales, fletes y traslado 
 
 **Variante asignada:** R4 Descuento por cantidad · I3 Filtro por tipo
 
-## Requisitos
-
-- JDK 21 o superior
-- Maven (incluido en IntelliJ IDEA)
-- MySQL 8
-
 ## Cómo ejecutar
 
 1. Crear la base de datos ejecutando `bd/script_traslados_cordillera.sql`
